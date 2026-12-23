@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a12" />
     <title>Hello World</title>
     <style>
       :root {
         color-scheme: dark;
-        font-family: Consolas, "Courier New", monospace;
+        font-family: "Segoe UI", Inter, system-ui, sans-serif;
       }
 
       * {
@@ -17,60 +18,172 @@
       body {
         min-height: 100vh;
         margin: 0;
+        display: grid;
+        place-items: center;
         overflow: hidden;
-        background: #080d13;
-        color: #d8dee9;
-      }
-
-      pre {
-        min-height: 100vh;
-        margin: 0;
-        padding: 18px 20px;
         background:
-          radial-gradient(circle at 20% 10%, rgba(24, 44, 67, 0.16), transparent 35%),
-          #080d13;
-        font-size: clamp(13px, 1.45vw, 22px);
-        line-height: 1.46;
-        text-shadow: 0 0 1px currentColor;
-        white-space: pre-wrap;
+          linear-gradient(rgba(128, 211, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(128, 211, 255, 0.035) 1px, transparent 1px),
+          radial-gradient(circle at 72% 28%, rgba(153, 104, 180, 0.18), transparent 24rem),
+          radial-gradient(circle at 25% 76%, rgba(75, 144, 178, 0.12), transparent 22rem),
+          #090a12;
+        background-size: 40px 40px, 40px 40px, auto, auto, auto;
+        color: #eef2ff;
       }
 
-      .tag {
-        color: #8b5d52;
+      .orb {
+        position: fixed;
+        width: 320px;
+        height: 320px;
+        border: 1px solid rgba(164, 212, 240, 0.08);
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: float 8s ease-in-out infinite;
       }
 
-      .attr-name {
-        color: #c7a95b;
+      .orb::before,
+      .orb::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(164, 212, 240, 0.08);
+        border-radius: 50%;
+        inset: 38px;
       }
 
-      .attr-value {
-        color: #8eb4a7;
+      .orb::after {
+        inset: 76px;
       }
 
-      .punctuation {
-        color: #8b5d52;
+      .orb-left {
+        left: -180px;
+        bottom: -100px;
       }
 
-      .text {
-        color: #e8e6df;
+      .orb-right {
+        right: -210px;
+        top: -150px;
+        animation-delay: -4s;
+      }
+
+      main {
+        position: relative;
+        width: min(720px, calc(100vw - 40px));
+        text-align: center;
+        animation: reveal 1.1s cubic-bezier(.2,.75,.2,1) both;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        color: #9db3c7;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        width: 38px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #89b4cc);
+      }
+
+      .eyebrow::after {
+        background: linear-gradient(90deg, #89b4cc, transparent);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(60px, 12vw, 118px);
+        line-height: 0.88;
+        font-weight: 800;
+        letter-spacing: -0.07em;
+        text-wrap: balance;
+        text-shadow:
+          0 0 30px rgba(158, 196, 222, 0.12),
+          5px 5px 0 rgba(132, 91, 156, 0.16);
+      }
+
+      .signal {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-left: 7px;
+        border-radius: 50%;
+        background: #a6d7d4;
+        box-shadow: 0 0 16px #a6d7d4;
+        vertical-align: 0.18em;
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+
+      .subtitle {
+        margin: 28px 0 0;
+        color: #9ba8ba;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: clamp(13px, 2vw, 16px);
+        letter-spacing: 0.12em;
+      }
+
+      .kanji {
+        position: fixed;
+        right: 28px;
+        bottom: 22px;
+        writing-mode: vertical-rl;
+        color: rgba(207, 220, 236, 0.12);
+        font-size: 15px;
+        letter-spacing: 0.38em;
+        user-select: none;
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+          box-shadow: 0 0 5px #a6d7d4;
+        }
+      }
+
+      @keyframes float {
+        50% {
+          transform: translateY(-14px) rotate(6deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        main,
+        .orb,
+        .signal {
+          animation: none;
+        }
       }
     </style>
   </head>
   <body>
-    <pre aria-label="Hello World HTML code"><span class="punctuation">&lt;!</span><span class="tag">DOCTYPE HTML</span><span class="punctuation">&gt;</span>
-<span class="punctuation">&lt;</span><span class="tag">html</span><span class="punctuation">&gt;</span>
+    <div class="orb orb-left" aria-hidden="true"></div>
+    <div class="orb orb-right" aria-hidden="true"></div>
 
-<span class="punctuation">&lt;</span><span class="tag">head</span><span class="punctuation">&gt;</span>
+    <main>
+      <div class="eyebrow">Connection established</div>
+      <h1>Hello World<span class="signal" aria-hidden="true"></span></h1>
+      <p class="subtitle">raes.biz.id — system online</p>
+    </main>
 
-    <span class="punctuation">&lt;</span><span class="tag">meta</span> <span class="attr-name">http-equiv</span><span class="punctuation">=</span><span class="attr-value">"Content-Type"</span>
-    <span class="attr-name">content</span><span class="punctuation">=</span><span class="attr-value">"text/html; charset=UTF-8"</span> <span class="punctuation">/&gt;</span>
-    <span class="punctuation">&lt;</span><span class="tag">title</span><span class="punctuation">&gt;</span><span class="text">Hello World</span><span class="punctuation">&lt;/</span><span class="tag">title</span><span class="punctuation">&gt;</span>
-<span class="punctuation">&lt;/</span><span class="tag">head</span><span class="punctuation">&gt;</span>
-
-<span class="punctuation">&lt;</span><span class="tag">body</span><span class="punctuation">&gt;</span>
-    <span class="text">Hello World!</span>
-<span class="punctuation">&lt;/</span><span class="tag">body</span><span class="punctuation">&gt;</span>
-
-<span class="punctuation">&lt;/</span><span class="tag">html</span><span class="punctuation">&gt;</span></pre>
+    <div class="kanji" aria-hidden="true">世界へ接続</div>
   </body>
 </html>
