@@ -812,7 +812,7 @@ h2 {
   color: #737d74;
 }
 
-.contact-socials > a {
+.contact-socials > a:not(.discord-card) {
   display: grid;
   min-height: 39px;
   align-items: center;
@@ -823,11 +823,11 @@ h2 {
   transition: color 160ms ease;
 }
 
-.contact-socials > a:hover {
+.contact-socials > a:not(.discord-card):hover {
   color: var(--accent);
 }
 
-.contact-socials > a small {
+.contact-socials > a:not(.discord-card) small {
   color: #7f887f;
   font-family: var(--mono);
   font-size: 8px;
