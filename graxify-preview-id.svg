@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="background" x1="70" y1="50" x2="1090" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211440"/>
+      <stop offset="1" stop-color="#0E0C16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(500 0 0 350 700 100)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9A64E5" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#9A64E5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#glow)" d="M0 0h1200v630H0z"/>
+  <rect x="74" y="115" width="400" height="400" rx="76" fill="#12101B" stroke="#514174" stroke-width="2"/>
+  <text x="550" y="278" fill="#F4F0FC" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="700" letter-spacing="-4">Graxify</text>
+  <text x="556" y="346" fill="#D4C8F1" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="500">Dengar. Lepas sejenak.</text>
+  <text x="558" y="422" fill="#A69DBB" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" letter-spacing="2">PEMUTAR MUSIK GRATIS</text>
+  <text x="558" y="463" fill="#89829C" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="2">WINDOWS  ·  ANDROID  ·  LINUX</text>
+  <path d="M558 510h478" stroke="#3B304F"/>
+  <text x="558" y="552" fill="#C5B6E9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" letter-spacing="1.5">AUDIO HI-RES  ·  BEBAS IKLAN  ·  DENGARKAN BARENG</text>
+</svg>

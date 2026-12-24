@@ -2,228 +2,224 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111a28" />
-    <title>SAO — Link Start</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: Georgia, "Times New Roman", serif;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        color: #f7f4eb;
-        background:
-          linear-gradient(180deg, rgba(11, 18, 31, 0.15), rgba(11, 18, 31, 0.86)),
-          radial-gradient(circle at 50% 20%, #819fba 0, #4e7188 26%, #26394d 52%, #111827 100%);
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        opacity: 0.22;
-        background:
-          linear-gradient(120deg, transparent 48%, rgba(255, 255, 255, 0.08) 49%, transparent 50%),
-          repeating-linear-gradient(90deg, transparent 0 89px, rgba(255, 255, 255, 0.025) 90px 91px);
-        mask-image: linear-gradient(to bottom, transparent, black 42%, black);
-        pointer-events: none;
-      }
-
-      .rune-ring {
-        position: fixed;
-        width: min(72vw, 760px);
-        aspect-ratio: 1;
-        border: 1px solid rgba(207, 228, 240, 0.12);
-        border-radius: 50%;
-        box-shadow:
-          inset 0 0 80px rgba(182, 217, 228, 0.025),
-          0 0 80px rgba(182, 217, 228, 0.025);
-        animation: turn 50s linear infinite;
-      }
-
-      .rune-ring::before,
-      .rune-ring::after {
-        content: "";
-        position: absolute;
-        border: 1px solid rgba(207, 228, 240, 0.08);
-        border-radius: 50%;
-        inset: 11%;
-      }
-
-      .rune-ring::after {
-        inset: 23%;
-      }
-
-      main {
-        position: relative;
-        z-index: 1;
-        width: min(820px, calc(100vw - 40px));
-        text-align: center;
-        animation: enter 1.25s cubic-bezier(.2,.75,.2,1) both;
-      }
-
-      .crest {
-        width: 70px;
-        height: 70px;
-        margin: 0 auto 24px;
-        position: relative;
-        border: 1px solid rgba(220, 236, 236, 0.7);
-        transform: rotate(45deg);
-        box-shadow:
-          0 0 28px rgba(196, 227, 236, 0.16),
-          inset 0 0 18px rgba(196, 227, 236, 0.08);
-      }
-
-      .crest::before,
-      .crest::after {
-        content: "";
-        position: absolute;
-        background: linear-gradient(90deg, #edf8fa, #79b8d3);
-      }
-
-      .crest::before {
-        width: 44px;
-        height: 2px;
-        left: 13px;
-        top: 34px;
-        clip-path: polygon(0 45%, 82% 45%, 82% 20%, 100% 50%, 82% 80%, 82% 55%, 0 55%);
-      }
-
-      .crest::after {
-        width: 1px;
-        height: 44px;
-        width: 2px;
-        left: 34px;
-        top: 13px;
-        clip-path: polygon(45% 0, 55% 0, 55% 82%, 80% 82%, 50% 100%, 20% 82%, 45% 82%);
-      }
-
-      .eyebrow {
-        margin-bottom: 14px;
-        color: #d4e7ed;
-        font-family: "Segoe UI", sans-serif;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.38em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(58px, 11vw, 112px);
-        line-height: 0.95;
-        font-weight: 500;
-        letter-spacing: -0.055em;
-        text-shadow:
-          0 2px 0 rgba(255, 255, 255, 0.12),
-          0 16px 40px rgba(4, 10, 18, 0.42);
-      }
-
-      .kanji-title {
-        margin: 8px 0 0;
-        color: rgba(223, 238, 242, 0.64);
-        font-family: "Segoe UI", sans-serif;
-        font-size: 11px;
-        letter-spacing: 0.46em;
-        text-transform: uppercase;
-      }
-
-      .rule {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        width: min(430px, 82%);
-        margin: 28px auto 20px;
-        color: #d3e1e5;
-      }
-
-      .rule::before,
-      .rule::after {
-        content: "";
-        height: 1px;
-        flex: 1;
-        background: linear-gradient(90deg, transparent, rgba(211, 225, 229, 0.7));
-      }
-
-      .rule::after {
-        background: linear-gradient(90deg, rgba(211, 225, 229, 0.7), transparent);
-      }
-
-      .rule span {
-        width: 8px;
-        height: 8px;
-        border: 1px solid #d3e1e5;
-        transform: rotate(45deg);
-      }
-
-      p {
-        margin: 0;
-        color: #ccd9df;
-        font-family: "Segoe UI", sans-serif;
-        font-size: clamp(13px, 2vw, 16px);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .location {
-        position: fixed;
-        left: 28px;
-        bottom: 24px;
-        z-index: 1;
-        color: rgba(220, 234, 238, 0.48);
-        font-family: "Segoe UI", sans-serif;
-        font-size: 11px;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-      }
-
-      @keyframes enter {
-        from {
-          opacity: 0;
-          transform: translateY(22px) scale(0.985);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      @keyframes turn {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        main,
-        .rune-ring {
-          animation: none;
-        }
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <meta
+      name="description"
+      content="Grax's portfolio — web developer and digital business owner. Explore Graxify, Integrax, and Balonku Store."
+    />
+    <meta property="og:title" content="Grax — Digital Product Builder" />
+    <meta
+      property="og:description"
+      content="Useful ideas. Real digital products. The portfolio of Grax."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://grax.biz.id/" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Grax — Digital Product Builder</title>
   </head>
   <body>
-    <div class="rune-ring" aria-hidden="true"></div>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Main navigation" data-i18n-aria="navLabel">
+        <a class="wordmark" href="#home" aria-label="Grax — home" data-i18n-aria="homeLabel">
+          <span class="brand-mark" aria-hidden="true">g<span>.</span></span>
+          <span>grax<span class="wordmark-slash">/</span></span>
+        </a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#projects" data-i18n="navProjects">Work</a>
+            <a href="#about" data-i18n="navAbout">About</a>
+            <a href="#contact"><span data-i18n="navContact">Contact</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria="languageLabel">
+            <button type="button" class="language-button" data-language="id" aria-pressed="false">ID</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
+          </div>
+        </div>
+      </nav>
+    </header>
 
     <main>
-      <div class="crest" aria-hidden="true"></div>
-      <div class="eyebrow">Sword Art Online</div>
-      <h1>Hello World</h1>
-      <div class="kanji-title">Link Start</div>
-      <div class="rule" aria-hidden="true"><span></span></div>
-      <p>L//&gt;</p>
+      <section class="hero shell" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark">✳</span><span data-i18n="heroEyebrow">INDEPENDENT PORTFOLIO · INDONESIA</span></p>
+          <h1>
+            <span data-i18n="heroTitleA">Useful ideas.</span>
+            <span class="title-accent" data-i18n="heroTitleB">Real digital products.</span>
+          </h1>
+          <p class="hero-description" data-i18n="heroDescription">
+            I'm Grax — a web developer and digital business owner. I design and build products that make everyday life a little easier.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#projects"><span data-i18n="heroWork">Explore my work</span><span aria-hidden="true">↓</span></a>
+            <a class="text-action" href="mailto:siegcles@gmail.com"><span data-i18n="heroContact">Start a conversation</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-caption">
+            <span class="caption-rule" aria-hidden="true"></span>
+            <span data-i18n="heroCaption">Software · Products · Digital business</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-orbit orbit-a" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-b" aria-hidden="true"></div>
+          <div class="profile-photo-card">
+            <img class="profile-photo" src="grax-profile.jpg" alt="Grax looking across the city at night" data-i18n-alt="profilePhotoAlt" />
+            <span class="profile-photo-tag" data-i18n="profileTag">INDEPENDENT BUILDER</span>
+            <div class="profile-photo-caption">
+              <span class="profile-status-dot" aria-hidden="true"></span>
+              <div><strong>Grax</strong><small data-i18n="profileRole">Web Developer &amp; Digital Store Owner</small></div>
+              <span class="profile-photo-index">01</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-section section shell" id="projects">
+        <div class="section-topline">
+          <span class="section-number">01 /</span>
+          <span data-i18n="workEyebrow">SELECTED WORK</span>
+        </div>
+        <div class="section-heading">
+          <h2 data-i18n="workTitle">Products with purpose.</h2>
+          <p data-i18n="workIntro">From software I use myself to digital businesses made for everyone.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-feature">
+            <div class="feature-copy">
+              <div class="project-meta"><span>01</span><span data-i18n="graxifyType">PRODUCT · MUSIC</span></div>
+              <h3>Graxify</h3>
+              <p data-i18n="graxifyDescription">
+                A free, ad-free music player for streaming, Hi-Res audio, synced lyrics, and listening together with friends.
+              </p>
+              <div class="project-tags"><span data-i18n="desktopTag">Desktop</span><span>Android</span><span data-i18n="openSource">Open source</span></div>
+              <a class="project-link" href="https://graxify.my.id" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="visitGraxify">Explore Graxify</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="graxify-art">
+              <div class="graxify-preview-frame">
+                <img class="graxify-screenshot" src="graxify-preview-en.svg" data-localized-art="graxify" data-alt-key="graxifyArtAlt" alt="Graxify music player artwork" />
+                <img class="graxify-logo" src="graxify-icon.png" alt="" />
+              </div>
+              <span class="art-caption" data-i18n="musicCaption">01 / MUSIC FOR EVERY MOMENT</span>
+            </div>
+          </article>
+
+          <article class="project-card project-integrax">
+            <div class="project-meta"><span>02</span><span data-i18n="integraxType">PRODUCT · FINANCE</span></div>
+            <div class="finance-art">
+              <div class="integrax-preview-frame">
+                <img class="integrax-screenshot" src="integrax-preview-en.svg" data-localized-art="integrax" data-alt-key="integraxArtAlt" alt="Integrax finance app preview" />
+                <img class="integrax-logo-overlay" src="integrax-logo.svg" alt="" />
+              </div>
+            </div>
+            <h3>Integrax</h3>
+            <p data-i18n="integraxDescription">A personal finance app to track transactions, manage budgets, and follow cash flow across devices.</p>
+            <a class="project-link" href="https://integrax.web.id" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="visitIntegrax">Explore Integrax</span><span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card project-balonku">
+            <div class="project-meta"><span>03</span><span data-i18n="balonkuType">BUSINESS · DIGITAL STORE</span></div>
+            <div class="store-art">
+              <img src="balonku-store.png" alt="Logo Balonku Store dengan dua balon" data-i18n-alt="balonkuArtAlt" />
+            </div>
+            <h3>Balonku Store</h3>
+            <p data-i18n="balonkuDescription">An online store for digital essentials, built around practical service, clear information, and friendly support.</p>
+            <a class="project-link" href="https://dsc.gg/balonku" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="visitBalonku">Visit the store</span><span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section section shell" id="about">
+        <div class="section-topline">
+          <span class="section-number">02 /</span>
+          <span data-i18n="aboutEyebrow">ABOUT GRAX</span>
+        </div>
+        <div class="about-layout">
+          <h2 data-i18n="aboutTitle">Small builds. Real-world impact.</h2>
+          <div class="about-copy">
+            <p data-i18n="aboutDescription">
+              I enjoy turning everyday problems into simple digital experiences. Right now, I'm focused on software products and building useful online services.
+            </p>
+            <div class="focus-list">
+              <div><span>01</span><strong data-i18n="focusProducts">Software products</strong><span aria-hidden="true">↗</span></div>
+              <div><span>02</span><strong data-i18n="focusWeb">Web experiences</strong><span aria-hidden="true">↗</span></div>
+              <div><span>03</span><strong data-i18n="focusBusiness">Digital business</strong><span aria-hidden="true">↗</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section section shell" id="contact">
+        <div class="contact-panel">
+          <div class="contact-main">
+            <div class="section-topline">
+              <span class="section-number">03 /</span>
+              <span data-i18n="contactEyebrow">CONTACT & COLLABORATION</span>
+            </div>
+            <h2 data-i18n="contactTitle">Have an idea? Let's make it real.</h2>
+            <p data-i18n="contactDescription">Open to conversations about products, collaborations, or interesting projects.</p>
+            <a class="contact-email" href="mailto:siegcles@gmail.com">siegcles@gmail.com <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="contact-socials">
+            <p class="social-heading" data-i18n="findMe">FIND ME</p>
+            <a href="https://instagram.com/grax1el" target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span><small>@grax1el</small><span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/Feignaine" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span><small>Feignaine</small><span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="discord-card"
+              href="https://discord.com/users/409258020900438028"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Discord profile: fe1g"
+              data-i18n-aria="discordProfile"
+            >
+              <span class="discord-avatar-wrap">
+                <img
+                  class="discord-avatar"
+                  id="discord-avatar"
+                  src="https://cdn.discordapp.com/embed/avatars/0.png"
+                  alt=""
+                />
+                <span class="discord-status-dot" id="presence-dot" aria-hidden="true"></span>
+              </span>
+              <span class="discord-card-content">
+                <span class="discord-card-heading">
+                  <strong id="discord-name">fe1g</strong>
+                  <span class="discord-state-pill" id="presence-text">LOADING</span>
+                </span>
+                <span class="discord-activity" id="discord-activity">Loading Discord activity…</span>
+                <span class="discord-activity-detail" id="discord-activity-detail" hidden></span>
+              </span>
+              <span class="discord-art-wrap" aria-hidden="true">
+                <span class="discord-art-placeholder" id="activity-placeholder"><span>♫</span></span>
+                <img class="discord-art" id="activity-art" alt="" hidden />
+              </span>
+            </a>
+            <div class="discord-card-help" id="discord-help" hidden>
+              <span id="discord-help-text">Join Lanyard to show your status and activity.</span>
+              <a id="lanyard-link" href="https://discord.gg/lanyard" target="_blank" rel="noopener noreferrer" data-i18n="joinLanyard">Join Lanyard ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <div class="location">Floor 01 / Aincrad</div>
+    <footer class="footer shell">
+      <a class="wordmark footer-wordmark" href="#home"><span class="brand-mark" aria-hidden="true">g<span>.</span></span><span>grax<span class="wordmark-slash">/</span></span></a>
+      <p data-i18n="footerNote">Made with curiosity. © {year} Grax.</p>
+      <a href="#home" data-i18n="backTop">Back to top ↑</a>
+    </footer>
+    <script src="script.js"></script>
   </body>
 </html>
