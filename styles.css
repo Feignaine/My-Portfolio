@@ -81,20 +81,17 @@ button:focus-visible {
 }
 
 .brand-mark {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--ink);
+  display: block;
+  width: 39px;
+  height: 27px;
+  flex: 0 0 auto;
 }
 
 .brand-mark img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .wordmark-slash {
@@ -1023,8 +1020,8 @@ h2 {
 }
 
 .footer-wordmark .brand-mark {
-  width: 25px;
-  height: 25px;
+  width: 33px;
+  height: 23px;
 }
 
 .footer p {
