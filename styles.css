@@ -839,11 +839,11 @@ h2 {
 .discord-card {
   position: relative;
   display: grid;
-  min-height: 76px;
+  min-height: 80px;
   align-items: center;
-  grid-template-columns: 46px minmax(0, 1fr) 46px;
-  gap: 10px;
-  padding: 10px 11px;
+  grid-template-columns: 48px minmax(0, 1fr) 52px;
+  gap: 12px;
+  padding: 11px 12px;
   border: 1px solid rgba(29, 39, 34, 0.13);
   border-radius: 15px;
   background:
@@ -862,14 +862,14 @@ h2 {
 .discord-avatar-wrap {
   position: relative;
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
 }
 
 .discord-avatar {
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border: 2px solid rgba(255, 255, 255, 0.82);
   border-radius: 50%;
   object-fit: cover;
@@ -923,12 +923,12 @@ h2 {
 
 .discord-state-pill {
   flex: 0 0 auto;
-  padding: 3px 5px;
+  padding: 4px 6px;
   border: 1px solid rgba(29, 39, 34, 0.1);
   border-radius: 4px;
   color: #707a71;
   font-family: var(--mono);
-  font-size: 6px;
+  font-size: 7px;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -939,7 +939,7 @@ h2 {
   overflow: hidden;
   margin: 0;
   color: #58625a;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -947,14 +947,14 @@ h2 {
 
 .discord-activity-detail {
   color: #8a9089;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .discord-art-wrap {
   position: relative;
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   overflow: hidden;
   border-radius: 8px;
   background: #e2e4da;
@@ -963,8 +963,8 @@ h2 {
 .discord-art,
 .discord-art-placeholder {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   place-items: center;
   object-fit: cover;
 }

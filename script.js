@@ -169,6 +169,18 @@ function setActivityArt(url) {
   activityPlaceholder.hidden = true;
 }
 
+function getActivityArtwork(assetKey, applicationId) {
+  if (typeof assetKey !== "string") return null;
+  if (assetKey.startsWith("https://")) return assetKey;
+  if (assetKey.startsWith("mp:external/")) {
+    return `https://media.discordapp.net/external/${assetKey.slice("mp:external/".length)}`;
+  }
+  if (applicationId && !assetKey.includes(":")) {
+    return `https://cdn.discordapp.com/app-assets/${encodeURIComponent(applicationId)}/${encodeURIComponent(assetKey)}.png`;
+  }
+  return null;
+}
+
 activityArt.addEventListener("error", () => {
   console.warn("Discord activity artwork could not be loaded.");
   activityArt.hidden = true;
@@ -251,8 +263,7 @@ function renderDiscordCard() {
   discordActivityDetail.textContent = activity.details || activity.state || "";
   discordActivityDetail.hidden = !discordActivityDetail.textContent;
 
-  const largeImage = activity.assets?.large_image;
-  if (largeImage?.startsWith("https://")) setActivityArt(largeImage);
+  setActivityArt(getActivityArtwork(activity.assets?.large_image, activity.application_id));
 }
 
 function setLanguage(language) {
