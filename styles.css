@@ -804,6 +804,7 @@ h2 {
 
 .contact-socials {
   align-self: center;
+  min-width: 0;
 }
 
 .social-heading {
@@ -838,10 +839,11 @@ h2 {
 
 .discord-card {
   position: relative;
-  display: grid;
+  display: flex;
+  width: 100%;
+  min-width: 0;
   min-height: 80px;
   align-items: center;
-  grid-template-columns: 48px minmax(0, 1fr) 52px;
   gap: 12px;
   padding: 11px 12px;
   border: 1px solid rgba(29, 39, 34, 0.13);
@@ -864,6 +866,7 @@ h2 {
   display: block;
   width: 48px;
   height: 48px;
+  flex: 0 0 48px;
 }
 
 .discord-avatar {
@@ -902,6 +905,7 @@ h2 {
 .discord-card-content {
   display: block;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .discord-card-heading {
@@ -955,6 +959,7 @@ h2 {
   display: block;
   width: 52px;
   height: 52px;
+  flex: 0 0 52px;
   overflow: hidden;
   border-radius: 8px;
   background: #e2e4da;
