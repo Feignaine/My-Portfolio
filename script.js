@@ -331,7 +331,6 @@ async function updateDiscordPresence() {
   }
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
 setLanguage("en");
 updateDiscordPresence();
 window.setInterval(updateDiscordPresence, 60_000);
