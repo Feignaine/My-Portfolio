@@ -439,7 +439,7 @@ h2 {
 .project-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
   gap: 13px;
 }
 
@@ -471,6 +471,112 @@ h2 {
 .project-balonku {
   min-height: 226px;
   background: #fff1f1;
+}
+
+.project-feig {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 32px;
+  padding: 28px;
+  border-color: rgba(109, 240, 255, 0.14);
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(109, 240, 255, 0.08), transparent 46%),
+    radial-gradient(ellipse at 12% 90%, rgba(167, 139, 250, 0.1), transparent 44%),
+    #0a101d;
+  color: #eef4ff;
+}
+
+.project-card.project-feig .project-meta {
+  color: #8292ae;
+}
+
+.feig-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.project-card.project-feig h3 {
+  margin: 15px 0 8px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.065em;
+}
+
+.project-card.project-feig p {
+  max-width: 470px;
+  margin-bottom: 14px;
+  color: #9cb0cc;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.project-tags.feig-tags {
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.project-tags.feig-tags span {
+  border-color: rgba(109, 240, 255, 0.22);
+  color: #b7d7f4;
+}
+
+.project-card.project-feig .project-link {
+  border-color: rgba(109, 240, 255, 0.2);
+  color: #eef4ff;
+}
+
+.project-card.project-feig .project-link span:last-child {
+  color: #6df0ff;
+}
+
+.feig-art {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(109, 240, 255, 0.18);
+  border-radius: 7px;
+  background: #070a12;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+}
+
+.feig-preview-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+}
+
+.feig-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms ease;
+}
+
+.feig-logo-overlay {
+  position: absolute;
+  top: 19.68%;
+  left: 8.67%;
+  width: 9.17%;
+  aspect-ratio: 1;
+  border-radius: 20%;
+}
+
+.project-feig:hover .feig-screenshot {
+  transform: scale(1.02);
+}
+
+.feig-art .art-caption {
+  right: 10px;
+  bottom: 8px;
+  color: #8292ae;
+  font-size: 7px;
 }
 
 .project-meta {
@@ -1074,8 +1180,15 @@ h2 {
     grid-template-columns: 1fr;
   }
 
-  .project-feature {
+  .project-feature,
+  .project-feig {
     grid-column: auto;
+  }
+
+  .project-feig {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 22px;
   }
 }
 

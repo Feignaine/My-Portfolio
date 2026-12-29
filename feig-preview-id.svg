@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1426"/>
+      <stop offset="1" stop-color="#070A12"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="0" cy="0" r="1" gradientTransform="matrix(420 0 0 280 960 90)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6DF0FF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#6DF0FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0" cy="0" r="1" gradientTransform="matrix(380 0 0 280 220 560)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="xpFill" x1="104" y1="274" x2="462" y2="274" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5294FF"/>
+      <stop offset="1" stop-color="#6DF0FF"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#6DF0FF"/>
+      <stop offset="1" stop-color="#5294FF" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glowCyan)"/>
+  <rect width="1200" height="630" fill="url(#glowViolet)"/>
+
+  <!-- Panel Status Hunter Kiri -->
+  <rect x="70" y="90" width="520" height="450" rx="26" fill="#101624" stroke="#283854" stroke-width="2"/>
+  <!-- Slot untuk overlay feig-icon.png resmi -->
+  <rect x="104" y="124" width="110" height="110" rx="22" fill="#0A0F1B" stroke="#6DF0FF" stroke-opacity=".5" stroke-width="2"/>
+
+  <text x="236" y="150" fill="#6DF0FF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">// STATUS HUNTER</text>
+  <text x="236" y="196" fill="#EEF4FF" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">RANK E · LVL 04</text>
+  <text x="236" y="226" fill="#8292AE" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" letter-spacing="1.5">HUNTER BANGKIT</text>
+
+  <!-- Bar XP -->
+  <rect x="104" y="266" width="452" height="14" rx="7" fill="#1A2438"/>
+  <rect x="104" y="266" width="290" height="14" rx="7" fill="url(#xpFill)"/>
+  <text x="104" y="305" fill="#C9D6EE" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600">320 / 500 XP</text>
+  <text x="556" y="305" fill="#6DF0FF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="end">RANK BERIKUTNYA: D</text>
+
+  <path d="M104 332h452" stroke="#223047" stroke-width="1.5"/>
+  <text x="104" y="366" fill="#8292AE" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">MISI HARIAN</text>
+
+  <!-- Baris Misi -->
+  <rect x="104" y="384" width="452" height="38" rx="9" fill="#151E31" stroke="#233047"/>
+  <circle cx="128" cy="403" r="6" fill="#A9FF7A"/>
+  <text x="148" y="408" fill="#EEF4FF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600">Selesaikan 1 Latihan</text>
+  <text x="536" y="408" fill="#A9FF7A" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="end">+120 XP</text>
+
+  <rect x="104" y="432" width="452" height="38" rx="9" fill="#151E31" stroke="#233047"/>
+  <circle cx="128" cy="451" r="6" fill="#A9FF7A"/>
+  <text x="148" y="456" fill="#EEF4FF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600">Target Volume Mingguan</text>
+  <text x="536" y="456" fill="#A9FF7A" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="end">+80 XP</text>
+
+  <rect x="104" y="480" width="452" height="38" rx="9" fill="#151E31" stroke="#233047"/>
+  <circle cx="128" cy="499" r="6" fill="#5294FF"/>
+  <text x="148" y="504" fill="#C9D6EE" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600">Damage Raid Boss Guild</text>
+  <text x="536" y="504" fill="#6DF0FF" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="end">AKTIF</text>
+
+  <!-- Area Teks & Grafik Kanan -->
+  <text x="642" y="152" fill="#A78BFA" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="2.2">// HUNTER SYSTEM</text>
+  <text x="640" y="242" fill="#EEF4FF" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="800" letter-spacing="-3">FEIG</text>
+  <text x="642" y="294" fill="#B7C6DF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="500">Latihan seperti Shadow Monarch.</text>
+
+  <path d="M642 330h478" stroke="#25344E" stroke-width="1.5"/>
+  <text x="642" y="366" fill="#6DF0FF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.6">MISI HARIAN  ·  STAT 1RM  ·  RAID GUILD</text>
+  <text x="642" y="398" fill="#8292AE" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" letter-spacing="1.4">CSV HEVY / STRAVA  ·  SINKRON CLOUD  ·  PWA</text>
+
+  <!-- Kartu Grafik Volume 7 Hari -->
+  <rect x="642" y="424" width="478" height="116" rx="18" fill="#101624" stroke="#233047" stroke-width="1.5"/>
+  <text x="668" y="454" fill="#8292AE" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">VOLUME 7 HARI</text>
+  <text x="1094" y="454" fill="#6DF0FF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="end">KG</text>
+  <rect x="668" y="492" width="44" height="32" rx="6" fill="url(#barGrad)"/>
+  <rect x="728" y="478" width="44" height="46" rx="6" fill="url(#barGrad)"/>
+  <rect x="788" y="498" width="44" height="26" rx="6" fill="#1E2B42"/>
+  <rect x="848" y="466" width="44" height="58" rx="6" fill="url(#barGrad)"/>
+  <rect x="908" y="484" width="44" height="40" rx="6" fill="url(#barGrad)"/>
+  <rect x="968" y="472" width="44" height="52" rx="6" fill="url(#barGrad)"/>
+  <rect x="1028" y="460" width="44" height="64" rx="6" fill="#A78BFA"/>
+</svg>
